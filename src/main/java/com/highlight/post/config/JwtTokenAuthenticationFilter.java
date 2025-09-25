@@ -27,7 +27,7 @@ public class JwtTokenAuthenticationFilter implements WebFilter {
     public static final String HEADER_PREFIX = "Bearer ";
 
     @Value("${jwt.tokenDecryptCode}")
-    private String tokenDecryptCode = "kfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfds";
+    private String tokenDecryptCode;
 
     private final JwtTokenProvider tokenProvider;
 

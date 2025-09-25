@@ -5,9 +5,9 @@ spring:
   application:
     name: highlight-service
   datasource:
-    url: jdbc:mysql://spordee-dev-rds.cl2q242uccom.ap-southeast-1.rds.amazonaws.com:3306/spord-reels?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
-    username: admin
-    password: ilabs123
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 10
@@ -20,16 +20,16 @@ spring:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
   data:
     mongodb:
-      uri: mongodb+srv://itadmin:s0iZjFkKy3tcmTas@spordee.0jxn1bd.mongodb.net/spord-reels?retryWrites=true&w=majority&appName=spordee
+      uri: ${MONGODB_URI}
       auto-index-creation: true
     redis:
-      host: redis.redis.svc.cluster.local
-      port: 6379
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
       database: 1
   cache:
     type: redis
   kafka:
-    bootstrap-servers: my-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
     consumer:
       group-id: highlight-reels-consumer-group
       auto-offset-reset: earliest
@@ -39,7 +39,7 @@ spring:
         reel: analysis-id-topic
         get-auth: user-service-reels
         notification: send_push_notifications_notification
-        post-count: spordee-post-counts
+        post-count: post-counts
         followers-new-post: followers-post-notification
         delete-post: delete-post-topic
         delete-user: user-service-delete
@@ -48,8 +48,8 @@ spring:
           reel: unblock-reel-topic
           admin-delete-user: admin-delete-user-topic
 jwt:
-  tokenDecryptCode: kfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfds
-  secretKey: 04ca023b39512e46d0c2cf4b48d5aac61d34302994c87ed4eff225dcf3b0a218739f3897051a057f9b846a69ea2927a587044164b7bae5e1306219d50b588cb1
+  tokenDecryptCode: ${TOKEN_DECRYPT_CODE}
+  secretKey: ${JWT_SECRET_KEY}
 server:
   port: 8087
 api:
@@ -58,6 +58,7 @@ api:
       details: /user/load/v1/get/analytics
       user-all-details: /user/load/v1/get/analytics/all
 
+# Other non-sensitive properties
 comments:
   header: /reels/comments
   method:
@@ -140,18 +141,18 @@ block:
 user:
   service:
     base:
-      url: http://user-service.spordee-dev.svc.cluster.local:8999
+      url: ${USER_SERVICE_URL}
     method: /user/load/v1/admin/get/users
 post:
   queue:
     service:
       base:
-        url: http://spordee-post-queue-service.spordee-dev.svc.cluster.local:8094
+        url: ${POST_QUEUE_URL}
       method:
         add: /post-queue/v1/add/post
 content:
   service:
-    content_moderation: http://content-moderator.spordee-dev.svc.cluster.local:8850
+    content_moderation: ${CONTENT_MODERATION_URL}
   method:
     check:
       content: api/moderation/check
