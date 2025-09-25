@@ -1,0 +1,6 @@
+projectKey=highlight-service-01
+serverUrl=http://localhost:9000
+serverVersion=10.7.0.96327
+dashboardUrl=http://localhost:9000/dashboard?id=highlight-service-01
+ceTaskId=0c72a065-0d1e-40bd-bef9-9f639afba3ed
+ceTaskUrl=http://localhost:9000/api/ce/task?id=0c72a065-0d1e-40bd-bef9-9f639afba3ed

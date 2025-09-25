@@ -1,0 +1,21 @@
+package com.highlight.post.enums.notification;
+
+public enum PushNotificationType {
+    LIKE,
+    SHARE,
+    VOTE,
+    REPORT,
+    FOLLOW_REQUEST,
+    ACCEPT_FOLLOW_REQUEST,
+    COMMENT,
+    REPLY_COMMENT,
+    LIKE_COMMENT,
+    LIKE_COMMENT_OTHER_USER,
+    REPLY_COMMENT_OTHER_USER,
+    LIKE_SHARED_POST,
+    REPLY_COMMENT_MY_POST_OTHER_USER,
+    COMMENT_SHARED_POST,
+    SHARE_SHARED_POST,
+    UNBLOCK,
+    ADD_POST
+}

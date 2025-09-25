@@ -1,0 +1,163 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  application:
+    name: highlight-service
+  datasource:
+    url: jdbc:mysql://spordee-dev-rds.cl2q242uccom.ap-southeast-1.rds.amazonaws.com:3306/spord-reels?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: admin
+    password: ilabs123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      max-lifetime: 600000
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  data:
+    mongodb:
+      uri: mongodb+srv://itadmin:s0iZjFkKy3tcmTas@spordee.0jxn1bd.mongodb.net/spord-reels?retryWrites=true&w=majority&appName=spordee
+      auto-index-creation: true
+    redis:
+      host: redis.redis.svc.cluster.local
+      port: 6379
+      database: 1
+  cache:
+    type: redis
+  kafka:
+    bootstrap-servers: my-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092
+    consumer:
+      group-id: highlight-reels-consumer-group
+      auto-offset-reset: earliest
+    topic:
+      requests:
+        send-reel: send-reel-topic
+        reel: analysis-id-topic
+        get-auth: user-service-reels
+        notification: send_push_notifications_notification
+        post-count: spordee-post-counts
+        followers-new-post: followers-post-notification
+        delete-post: delete-post-topic
+        report:
+          admin: report-topic
+          reel: unblock-reel-topic
+jwt:
+  tokenDecryptCode: kfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfds
+  secretKey: 04ca023b39512e46d0c2cf4b48d5aac61d34302994c87ed4eff225dcf3b0a218739f3897051a057f9b846a69ea2927a587044164b7bae5e1306219d50b588cb1
+server:
+  port: 8087
+api:
+  user:
+    service:
+      details: /user/load/v1/get/analytics
+      user-all-details: /user/load/v1/get/analytics/all
+
+comments:
+  header: /reels/comments
+  method:
+    get:
+      parent-comment: /get/parent
+      child-comment: /get/child
+    add: /add
+    update:
+      update-comment: /update/reply
+      update-action: /update/action
+      update-like: /update/like
+    delete: /delete
+admin-content:
+  header: /admin
+  method:
+    content: /content
+    reels-count: /reels/count
+    analytics-reels-count: /user/reels/count
+reels:
+  header: /reels/v1
+  method:
+    add:
+      create-reels: /create
+    update:
+      likes : /update/likes
+      share: /update/share
+      action: /update/actions
+      isPin: /update/isPin
+      reels: /edit/reels
+    get:
+      all: /get/all
+      reel: /get/reel
+      get-reels: /get/admin/reels
+      like: /get/like
+      share: /get/share
+      action: /get/action
+      personal: /get/personal
+      get-other-user: /get/other/user/personal
+      personal-for-profile: /get/personal/profile
+      get-other-user-for-profile: /get/other/user/personal/profile
+      reels:
+        queue: /get/reels
+        status: /get/reels/status
+        count: /get/reels/count
+        status-delete: /get/reels/deleted/status
+        get-all-reels: /get/all/reels
+    delete: /delete
+  size:
+    for:
+      premium:
+        user: 2
+      normal:
+        user: 1
+scheduling:
+  cron:
+    removal:
+      analytics:
+        data: "0 10 0 * * ?"  # Runs every day at midnight
+        master:
+          data: "0 15 0 * * ?"
+    process:
+      analytics:
+        data: "0 55 5 * * ?"  # Runs every day at midnight
+    block:
+      post: "0 12 8 * * ?"
+data:
+  removal:
+    analytics:
+      days: 30
+      data:
+        days: 28
+post-score:
+  master-table:
+    score-greater-than: 0
+block:
+  post:
+    score:
+      limit: 80
+user:
+  service:
+    base:
+      url: http://user-service.spordee-dev.svc.cluster.local:8999
+    method: /user/load/v1/admin/get/users
+post:
+  queue:
+    service:
+      base:
+        url: http://spordee-post-queue-service.spordee-dev.svc.cluster.local:8094
+      method:
+        add: /post-queue/v1/add/post
+content:
+  service:
+    content_moderation: http://content-moderator.spordee-dev.svc.cluster.local:8850
+  method:
+    check:
+      content: api/moderation/check
+      contents: api/moderation/check-list
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tagsSorter: alpha
+    operationsSorter: alpha
+  api-docs:
+    enabled: true
+    path: /v3/api-docs

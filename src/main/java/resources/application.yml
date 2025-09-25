@@ -1,0 +1,161 @@
+spring:
+  application:
+    name: highlight-service
+  datasource:
+    url: ${url}/spord-reels?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${username}
+    password: ${password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      max-lifetime: 600000
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  data:
+    mongodb:
+      uri: ${mongo_url}/spord-reels?retryWrites=true&w=majority&appName=spordee
+      auto-index-creation: true
+    redis:
+      host: ${redis_host}
+      port: 6379
+      database: 1
+  cache:
+    type: redis
+  kafka:
+    bootstrap-servers: ${kafka_host}
+    consumer:
+      group-id: highlight-reels-consumer-group
+      auto-offset-reset: earliest
+    topic:
+      requests:
+        send-reel: send-reel-topic
+        reel: analysis-id-topic
+        get-auth: user-service-reels
+        notification: send_push_notifications_notification
+        post-count: spordee-post-counts
+jwt:
+  tokenDecryptCode: kfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfds
+  secretKey: 04ca023b39512e46d0c2cf4b48d5aac61d34302994c87ed4eff225dcf3b0a218739f3897051a057f9b846a69ea2927a587044164b7bae5e1306219d50b588cb1
+server:
+  port: 8087
+api:
+  user:
+    service:
+      details: /user/load/v1/get/analytics
+      user-all-details: /user/load/v1/get/analytics/all
+
+comments:
+  header: /reels/comments
+  method:
+    get:
+      parent-comment: /get/parent
+      child-comment: /get/child
+    add: /add
+    update:
+      update-comment: /update/reply
+      update-action: /update/action
+      update-like: /update/like
+    delete: /delete
+reels:
+  header: /reels/v1
+  method:
+    add:
+      create-reels: /create
+    update:
+      likes : /update/likes
+      share: /update/share
+      action: /update/actions
+      blocked-reels: /update/reels
+      isPin: /update/isPin
+    get:
+      all: /get/all
+      reel: /get/reel
+      like: /get/like
+      share: /get/share
+      action: /get/action
+      personal: /get/personal
+      get-other-user: /get/other/user/personal
+      personal-for-profile: /get/personal/profile
+      get-other-user-for-profile: /get/other/user/personal/profile
+      reels:
+        queue: /get/reels
+        status: /get/reels/status
+        count: /get/reels/count
+        status-delete: /get/reels/deleted/status
+        get-all-reels: /get/all/reels
+    delete: /delete
+  size:
+    for:
+      premium:
+        user: 2
+      normal:
+        user: 1
+scheduling:
+  cron:
+    removal:
+      analytics:
+        data: "0 10 0 * * ?"  # Runs every day at midnight
+        master:
+          data: "0 15 0 * * ?"
+    process:
+      analytics:
+        data: "0 55 5 * * ?"  # Runs every day at midnight
+    block:
+      post: "0 12 8 * * ?"
+data:
+  removal:
+    analytics:
+      days: 30
+      data:
+        days: 28
+post-score:
+  master-table:
+    score-greater-than: 0
+block:
+  post:
+    score:
+      limit: 80
+user:
+  service:
+    base:
+      url: http://user-service.spordee-stg.svc.cluster.local:8999
+    method: /user/load/v1/admin/get/users
+admin:
+  service:
+    base:
+      url: http://admin-service.spordee-stg.svc.cluster.local:8090
+    method:
+      action: /reported/content
+post:
+  queue:
+    service:
+      base:
+        url: http://spordee-post-queue-service.spordee-stg.svc.cluster.local:8094
+      method:
+        add: /post-queue/v1/add/post
+content:
+  service:
+    content_moderation: http://content-moderator.spordee-stg.svc.cluster.local:8850
+  method:
+    check:
+      content: api/moderation/check
+      contents: api/moderation/check-list
+
+# logging:
+#   level:
+#     org.springframework: DEBUG
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tagsSorter: alpha
+    operationsSorter: alpha
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+
+#http://highlight-service-dep-5f7f86456c/swagger-ui.html
