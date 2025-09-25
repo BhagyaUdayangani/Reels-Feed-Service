@@ -28,9 +28,7 @@ import static com.highlight.post.util.DateTimeUtility.getCurrentTimeInSec;
 public class KafkaConsumer {
 
     private final ReelStorageRepository reelStorageRepository;
-
     private final RedisQueueService redisQueueService;
-
     private final ReelsRepository reelsRepository;
     private final ActionRepository actionRepository;
 
@@ -70,7 +68,6 @@ public class KafkaConsumer {
         acknowledgment.acknowledge();
     }
 
-
     @KafkaListener(topics = "${spring.kafka.topic.requests.report.admin-delete-user}", groupId = "${spring.kafka.consumer.group-id}",
             containerFactory = "deleteKafkaListenerContainerFactory")
     public void adminDeleteUser(AdminDeleteRequest adminDeleteRequest, Acknowledgment acknowledgment){
@@ -92,9 +89,7 @@ public class KafkaConsumer {
         actionRepository.deleteAll(actions);
 
         acknowledgment.acknowledge();
-
     }
-
 
     @KafkaListener(topics = "${spring.kafka.topic.requests.delete-user}", groupId = "${spring.kafka.consumer.group-id}",
             containerFactory = "deleteUserKafkaListenerContainerFactory")
