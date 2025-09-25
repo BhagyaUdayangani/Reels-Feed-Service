@@ -1,6 +1,5 @@
 package com.highlight.post.service;
 
-import com.admin.service.dto.ReportDto;
 import com.highlight.post.dto.AnalyticsDto;
 import com.highlight.post.dto.AppealRequest;
 import com.highlight.post.dto.PostCountResponse;

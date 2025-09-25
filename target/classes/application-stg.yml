@@ -42,9 +42,11 @@ spring:
         post-count: spordee-post-counts
         followers-new-post: followers-post-notification
         delete-post: delete-post-topic
+        delete-user: user-service-delete
         report:
           admin: report-topic
           reel: unblock-reel-topic
+          admin-delete-user: admin-delete-user-topic
 jwt:
   tokenDecryptCode: kfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfdskfsdSDFsdfmflks32FSDskfds
   secretKey: 04ca023b39512e46d0c2cf4b48d5aac61d34302994c87ed4eff225dcf3b0a218739f3897051a057f9b846a69ea2927a587044164b7bae5e1306219d50b588cb1
@@ -96,6 +98,7 @@ reels:
       get-other-user: /get/other/user/personal
       personal-for-profile: /get/personal/profile
       get-other-user-for-profile: /get/other/user/personal/profile
+      get-limit: /get/limit
       reels:
         queue: /get/reels
         status: /get/reels/status
